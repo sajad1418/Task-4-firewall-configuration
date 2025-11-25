@@ -1,0 +1,122 @@
+Task 4 – Firewall Configuration & Testing
+
+Configure and test basic firewall rules using Windows Firewall 
+
+Objective
+
+To configure inbound firewall rules, test blocking/allowing network traffic, and understand how firewalls filter packets at the system level.
+
+ 
+Tools Used
+
+Windows Firewall (Advanced Security)
+
+Telnet Client (for testing blocked ports)
+
+SSH Client (for testing allowed ports)
+
+
+Steps Performed
+1. Open the Firewall Configuration Tool
+Windows
+Win + R → wf.msc
+This opens Windows Defender Firewall with Advanced Security.
+
+
+
+2. List Current Firewall Rules
+Windows:
+
+Navigate to Inbound Rules and Outbound Rules.
+
+View all existing rule entries.
+
+
+3. Add Rule to Block Inbound Traffic on Port 23 (Telnet)
+Windows Firewall
+
+Open Inbound Rules
+
+Click New Rule
+
+Select Port
+
+Choose TCP
+
+Enter port: 23
+
+Select Block the connection
+
+Apply to all profiles (Domain, Private, Public)
+
+Name the rule:
+Block Telnet (Port 23)
+
+Linux (UFW)
+sudo ufw deny 23/tcp
+
+4. Test the Rule (Windows)
+✔ Enable Telnet Client:
+optionalfeatures
+
+
+Check Telnet Client → OK.
+
+✔ Test the blocked port:
+telnet <your-ip> 23
+
+✔ Expected Result:
+Connecting To <IP>...
+Could not open connection to the host, on port 23: Connect failed
+
+
+This proves the firewall successfully blocked port 23.
+
+
+
+6. Remove Test Block Rule (Restore State)
+Windows:
+
+Go to Inbound Rules
+
+Right-click Block Telnet (Port 23) → Delete or Disable
+
+
+Documentation Summary
+Windows GUI Steps Used
+
+Opened wf.msc
+
+Viewed existing inbound/outbound rules
+
+Added a rule to block TCP port 23
+
+Tested rule using Telnet
+
+Removed the created rule
+
+How the Firewall Filters Traffic
+
+Firewalls filter traffic based on rule-based packet inspection:
+
+ALLOW rules let packets pass.
+
+DENY/BLOCK rules drop packets before they reach the system.
+
+Rules apply to ports, protocols, applications, and IP addresses.
+
+They protect systems by controlling which network services are reachable.
+
+By blocking Telnet (port 23) and allowing SSH (port 22), we demonstrated how firewalls secure network communication.
+
+🎯 Outcome
+
+After completing this task, we gained:
+
+✔ Practical firewall configuration skills
+
+✔ Ability to block/allow ports
+
+✔ Understanding of inbound/outbound traffic control
+
+✔ Knowledge of how firewalls enforce security policies
